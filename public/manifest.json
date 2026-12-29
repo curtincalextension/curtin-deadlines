@@ -14,7 +14,7 @@
   "action": {
     "default_title": "Curtin Deadlines"
   },
-  "permissions": ["storage", "sidePanel", "downloads", "tabs"],
+  "permissions": ["storage", "sidePanel", "downloads"],
   "host_permissions": [
     "https://curtin.outsystems.app/"
   ],

@@ -6,7 +6,7 @@ Drop in a unit outline PDF, fetch deadlines by unit code, or add them by hand. E
 
 > This is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Curtin University.
 
-[Landing page](https://curtincalextension.github.io/curtin-deadlines/) · [Report an issue](https://github.com/curtincalextension/curtin-deadlines/issues)
+[Landing page](https://curtincalextension.github.io/curtin-deadlines/) · [Privacy policy](https://curtincalextension.github.io/curtin-deadlines/privacy-policy.html) · [Report an issue](https://github.com/curtincalextension/curtin-deadlines/issues)
 
 ## Features
 

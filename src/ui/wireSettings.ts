@@ -1,6 +1,6 @@
 // ── Settings panel wiring ────────────────────────────────────────────────────
 // Handles: dark mode toggle/persistence, default semester, overdue position,
-// clear-all, JSON import/export, reset prompt, and test panel link.
+// clear-all, JSON import/export, and reset prompt.
 
 import {
   loadDeadlines,
@@ -218,12 +218,6 @@ export async function wireSettingsSection(deps: SettingsDeps): Promise<void> {
     setTimeout(() => resetMsg.classList.add("hidden"), 3000);
   });
 
-  // Open the developer test panel in a new tab
-  document
-    .getElementById("set-open-test-panel")!
-    .addEventListener("click", () => {
-      chrome.tabs.create({ url: chrome.runtime.getURL("testPage.html") });
-    });
 
   // ── Header dark mode toggle ───────────────────────────────────────────────
   document
