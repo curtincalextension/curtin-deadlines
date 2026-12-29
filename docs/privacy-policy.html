@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Curtin Deadlines</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 60px auto;
+      padding: 0 24px;
+      color: #222;
+      line-height: 1.7;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 4px; }
+    h2 { font-size: 1.1rem; margin-top: 36px; }
+    p, li { font-size: 0.95rem; color: #444; }
+    .updated { font-size: 0.85rem; color: #888; margin-bottom: 36px; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: December 2026</p>
+
+  <p>Curtin Deadlines is a Chrome extension that tracks your Curtin University assessment deadlines. It is an independent project and is not affiliated with Curtin University. This policy explains how the extension handles your data.</p>
+
+  <h2>Data collection</h2>
+  <p>Curtin Deadlines does <strong>not</strong> collect, sell, or share your personal data, and it has no server of its own. Your deadlines, settings and imported files stay in your browser.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>PDF and timetable import:</strong> unit outline PDFs and <code>.ics</code> files you drop into the side panel are read and parsed on your device. They are never uploaded.</li>
+    <li><strong>Blackboard pages:</strong> on Curtin Blackboard pages (<code>lms.curtin.edu.au</code> and <code>*.blackboard.com</code>) the extension reads assignment due dates from the page you are viewing and passes them to the side panel on your device.</li>
+    <li><strong>Manual entries</strong> are saved in the same local storage.</li>
+  </ul>
+
+  <h2>Third-party services</h2>
+  <p>When you fetch deadlines by unit code, the extension sends the unit code and semester to Curtin's public unit outline service (<code>curtin.outsystems.app</code>) and reads the response. No login is used and no personal information is sent. Curtin's own privacy terms apply to that request. No other network requests are made.</p>
+
+  <h2>Storage</h2>
+  <p>The extension uses Chrome's local storage to keep your deadlines, settings and preferences (such as dark mode) on your device. You can export a JSON backup, or delete everything from the Settings panel at any time. Removing the extension also removes this data.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>storage</strong> — to save your deadlines and settings locally</li>
+    <li><strong>sidePanel</strong> — to show the extension in Chrome's side panel</li>
+    <li><strong>downloads</strong> — to save the exported <code>.ics</code> calendar and JSON backup files to your device</li>
+    <li><strong>Host access to curtin.outsystems.app</strong> — to fetch unit outline data</li>
+    <li><strong>Content script on lms.curtin.edu.au and *.blackboard.com</strong> — to read assignment due dates from Blackboard pages you open</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>If you have any questions, open an issue on the <a href="https://github.com/curtincalextension/curtin-deadlines">GitHub repository</a>.</p>
+</body>
+</html>

@@ -35,7 +35,7 @@ import {
   buildDeadlineSections,
 } from "./domain/deadlines";
 
-// PDF parsing functions extracted into a shared module (also used by testPage)
+// PDF parsing functions extracted into a shared module
 import { initPdfWorker } from "./pdf";
 
 // Wiring modules — extracted UI setup (P3b)
