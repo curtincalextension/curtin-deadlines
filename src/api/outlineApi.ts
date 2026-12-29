@@ -11,10 +11,7 @@
 //   5. outlineToDeadlines()   → array of PendingDeadline for the confirmation UI
 
 import type { PendingDeadline } from "../types";
-import {
-  type UobOutline,
-  outlineToDeadlines,
-} from "../domain/outline";
+import { type UobOutline, outlineToDeadlines } from "../domain/outline";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
