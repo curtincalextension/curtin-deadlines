@@ -4,6 +4,8 @@ A Chrome extension that keeps all your Curtin assessment deadlines in one place.
 
 Drop in a unit outline PDF, fetch deadlines by unit code, or add them by hand. Everything is stored locally in Chrome; the only network calls go to the public Curtin unit outline API (`curtin.outsystems.app`).
 
+> This is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Curtin University.
+
 [Landing page](https://curtincalextension.github.io/curtin-deadlines/) · [Report an issue](https://github.com/curtincalextension/curtin-deadlines/issues)
 
 ## Features
@@ -49,4 +51,4 @@ Issues and PRs are welcome, especially unit outlines that don't parse (include t
 
 ## License
 
-MIT
+[MIT](LICENSE)
