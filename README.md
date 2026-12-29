@@ -1,138 +1,51 @@
 # Curtin Deadlines
 
-A Chrome extension that tracks all your Curtin University assessment deadlines in one place.
+A Chrome extension that keeps all your Curtin assessment deadlines in one place.
 
-Add deadlines by dropping your unit outline PDF, fetching them automatically via the Curtin unit outline API, or entering them manually. All data is stored locally in Chrome storage — nothing leaves your browser except the API calls to `curtin.outsystems.app`.
+Drop in a unit outline PDF, fetch deadlines by unit code, or add them by hand. Everything is stored locally in Chrome; the only network calls go to the public Curtin unit outline API (`curtin.outsystems.app`).
 
----
+[Landing page](https://curtincalextension.github.io/curtin-deadlines/) · [Report an issue](https://github.com/curtincalextension/curtin-deadlines/issues)
 
 ## Features
 
-- **PDF import** — drop your unit outline PDF and deadlines are extracted automatically from the assessment schedule and program calendar tables (supports the standard Curtin OASIS template)
-- **API fetch** — enter a unit code (e.g. `COMP1005`) and semester to pull clean assessment titles, weights, and due dates directly from the Curtin unit outline hub (no login required)
-- **Manual add** — add a deadline by week number or exact date; live preview shows the resolved calendar date
-- **Timetable `.ics` import** — drag in your Curtin timetable export to cross-reference TBA deadlines against your actual class schedule
-- **TBA handling** — deadlines with unknown dates are grouped by type (exam period / week known / fully unknown) and can be filled in from an inline form on each card
-- **Recurring assessments** — "Teaching weeks 2–12" style entries expand into one card per week; sequential numbering applied automatically (Worksheet 1, Worksheet 2…)
-- **Urgency colours** — cards are coloured by how soon the deadline is (urgent / soon / ok / overdue)
-- **Series collapsing** — recurring assessments collapse to show only the next upcoming item; expand inline to see all
-- **ICS export** — export all deadlines as a `.ics` calendar file with built-in VALARM reminders
-- **Settings panel** — default semester, overdue position, JSON backup/restore, clear all
-- **Dark mode**
+- **PDF import**: extracts deadlines from the assessment schedule and program calendar of a standard Curtin unit outline
+- **API fetch**: enter a unit code and semester to pull titles, weights and due dates (no login needed)
+- **Manual add**: by week number or exact date, with a live date preview
+- **Timetable import**: drop in your `.ics` timetable to resolve TBA deadlines against your classes
+- **Recurring assessments** expand into numbered cards and collapse to the next upcoming one
+- **Urgency colours**, **`.ics` export** with reminders, JSON backup/restore, dark mode
 
----
+## Install
 
-## Screenshots
-
-> Coming soon
-
----
-
-## Installation (dev)
-
-### Prerequisites
-
-- Node.js 18+
-- npm
-
-### Build
-
-```bash
-npm install
-npm run build       # production build → build/
-npm run watch       # dev build with file watching
-npm run format      # run prettier
-```
-
-### Load in Chrome
-
-1. Go to `chrome://extensions`
-2. Enable **Developer mode** (top right)
-3. Click **Load unpacked**
-4. Select the `build/` folder
-
----
-
-## Project Structure
-
-```
-src/
-  sidePanel.ts        # all UI logic: PDF parsing, rendering, confirmation, ICS export
-  sidePanel.css       # styles (CSS variables, dark mode)
-  background.ts       # service worker; opens side panel, handles ICS download
-  contentScript.ts    # Blackboard scraper (injected into LMS pages)
-  types.ts            # shared enums and interfaces (Deadline, PendingDeadline)
-  api/
-    outlineApi.ts     # Curtin OutSystems API integration
-  utils/
-    getDates.ts       # semester date arithmetic (weekToDate, getSemesterWeeks)
-public/
-  sidePanel.html      # panel HTML
-  manifest.json       # Chrome MV3 manifest
-config/
-  webpack.config.js   # build config (common + dev/prod via webpack-merge)
-```
-
----
-
-## How PDF Parsing Works
-
-The extension parses the standard Curtin OASIS unit outline PDF (the one you download from the unit outline hub). It reads two sections:
-
-1. **Assessment Schedule table** — extracts assessment titles, week numbers, days, times, and weights
-2. **Program Calendar table** — extracts week-by-week content to fill in dates for items that listed "TBA" in the schedule
-
-Null-byte encoded glyphs (a quirk of OASIS PDFs) are replaced with `#` placeholders. The parser handles both single-digit and double-digit week/day numbers, including the space-separated double-hash variant (`# #`) that some PDF renderers produce.
-
-Limitations:
-- Image-scanned PDFs are not supported
-- Non-OASIS layouts (e.g. ELEN1000) fall back to TBA — use the API fetch instead
-
----
-
-## How the API Fetch Works
-
-The Curtin unit outline hub runs on OutSystems and exposes unauthenticated public endpoints. The extension calls these directly — **no Curtin login is required**.
-
-1. Unit code → look up `UNIT_CD` + `UNIT_VERS` from a cached unit list (~280KB, refreshed every 30 days)
-2. Fetch the per-unit availability ID for the selected semester (always fresh, ~18KB)
-3. POST to `ScreenDataSetGetNew` → receive unit outline including the program calendar HTML table and pipe-delimited assessment list
-4. Parse `AS_TASK` for clean titles + weights; parse `PC_TEXT` for actual due dates
-
----
-
-## Contributing
-
-Contributions are welcome. Good places to start:
-
-- **More unit outline layouts** — if your unit outline doesn't parse correctly, open an issue with the unit code and semester and we can add support
-- **Items on the TODO list** — see [TODO.md](TODO.md) for known bugs and planned features
-- **Tests** — no test runner is currently configured; adding one (e.g. Vitest) would be valuable
-
-### Dev workflow
+Download the latest build from [Releases](https://github.com/curtincalextension/curtin-deadlines/releases), or build from source:
 
 ```bash
 git clone https://github.com/curtincalextension/curtin-deadlines.git
 cd curtin-deadlines
 npm install
-npm run watch
-# load build/ in Chrome, make changes, reload the extension
+npm run build   # output in build/
 ```
 
-Please open an issue before starting large changes so we can discuss the approach first.
+Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select `build/`.
 
----
+| Command | Purpose |
+|---|---|
+| `npm run watch` | Rebuild on change |
+| `npm test` | Run tests (Vitest) |
+| `npm run lint` | ESLint |
+| `npm run format` | Prettier |
 
-## Supported Units (tested)
+## How it works
 
-| Unit | Semester | Method | Notes |
-|------|----------|--------|-------|
-| COMP1005 | S1 2026 | PDF + API | Full dates, 7 items |
-| MATH1019 | S1 2026 | PDF + API | Full dates, 3+ items |
-| PRRE1003 | S1 2026 | PDF + API | 20 items including bi-weekly lab reports |
-| ELEN1000 | S1 2026 | API only | PDF layout unsupported; 4 TBA items from API |
+**PDF**: the parser reads the *Assessment Schedule* and *Program Calendar* tables of the OASIS unit outline template. Image-scanned PDFs and non-standard layouts aren't supported; use the API fetch for those (e.g. ELEN1000).
 
----
+**API**: the unit code is resolved to a unit version from a cached unit list, then the outline for the chosen semester is fetched. Titles and weights come from `AS_TASK`, due dates from `PC_TEXT`.
+
+Source is in `src/`: `pdf/`, `ics/`, `domain/`, `api/`, `storage/` and `ui/`, with `sidePanel.ts` as the entry point.
+
+## Contributing
+
+Issues and PRs are welcome, especially unit outlines that don't parse (include the unit code and semester). Please open an issue before large changes.
 
 ## License
 
