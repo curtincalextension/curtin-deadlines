@@ -11,11 +11,7 @@
 //   5. outlineToDeadlines()   → array of PendingDeadline for the confirmation UI
 
 import type { PendingDeadline } from "../types";
-import {
-  type UobOutline,
-  parseAsTask,
-  outlineToDeadlines,
-} from "../domain/outline";
+import { type UobOutline, outlineToDeadlines } from "../domain/outline";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -566,56 +562,4 @@ export async function fetchOutline(
   const code = unitCode.trim().toUpperCase();
   const outline = await fetchUobOutline(code, semester, year);
   return outlineToDeadlines(outline, code, semester, year);
-}
-
-/** Rich outline data returned by fetchOutlineData for the test panel. */
-export interface OutlineData {
-  /** Raw pipe-delimited AS_TASK string from the API (clean text, no null bytes). */
-  asTask: string;
-  /** Raw PC_TEXT HTML table string from the API. */
-  pcText: string;
-  /** AS_TASK parsed into {title, weight?, outcomes?} objects. */
-  asTaskItems: Array<{ title: string; weight?: number; outcomes?: string }>;
-  /** Final merged PendingDeadline array (same as what the confirmation UI receives). */
-  parsed: PendingDeadline[];
-  /**
-   * All fields returned by the API for this outline — includes AS_TASK and PC_TEXT
-   * plus any additional fields (e.g. extra schedule tables) that the UI exposes
-   * but are not yet extracted by the parser. Used by the test panel for discovery.
-   */
-  rawOutline: Record<string, unknown>;
-}
-
-/**
- * Like fetchOutline but also returns raw AS_TASK + PC_TEXT strings and the
- * parsed asTaskItems array. Used by the test panel to inspect API output.
- *
- * Throws a user-friendly Error for any failure.
- */
-export async function fetchOutlineData(
-  unitCode: string,
-  semester: 1 | 2,
-  year: number,
-): Promise<OutlineData> {
-  const code = unitCode.trim().toUpperCase();
-  const outline = await fetchUobOutline(code, semester, year);
-  return {
-    asTask: outline.AS_TASK ?? "",
-    pcText: outline.PC_TEXT ?? "",
-    asTaskItems: parseAsTask(outline.AS_TASK ?? ""),
-    parsed: outlineToDeadlines(outline, code, semester, year),
-    rawOutline: outline as unknown as Record<string, unknown>,
-  };
-}
-
-/**
- * Returns every known Curtin unit code, sorted alphabetically.
- *
- * Triggers a unit lookup cache fetch on first call (or cache miss), then
- * returns instantly from the 30-day cache on subsequent calls.
- * Used by the test panel's Grab All feature to enumerate all available units.
- */
-export async function getAllUnitCodes(): Promise<string[]> {
-  const lookup = await getUnitLookup();
-  return Object.keys(lookup).sort();
 }
