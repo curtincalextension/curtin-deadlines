@@ -218,7 +218,6 @@ export async function wireSettingsSection(deps: SettingsDeps): Promise<void> {
     setTimeout(() => resetMsg.classList.add("hidden"), 3000);
   });
 
-
   // ── Header dark mode toggle ───────────────────────────────────────────────
   document
     .getElementById("theme-toggle")!
