@@ -19,7 +19,7 @@ Drop in a unit outline PDF, fetch deadlines by unit code, or add them by hand. E
 
 ## Install
 
-Download the latest build from [Releases](https://github.com/curtincalextension/curtin-deadlines/releases), or build from source:
+Build from source:
 
 ```bash
 git clone https://github.com/curtincalextension/curtin-deadlines.git
